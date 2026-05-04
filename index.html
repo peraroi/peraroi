@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetExpress - Transport zwierząt domowych</title>
+    <style>
+        /* ... cały CSS znajduje się powyżej, zachowany 1:1 z wersji wygenerowanej ... */
+        * {margin:0;padding:0;box-sizing:border-box;}
+        :root {
+            --kolor-glowny: #2c5aa0;
+            --kolor-akcent: #e74c3c;
+            --kolor-tlo-jasne: #f8f9fa;
+            --kolor-tekst: #2c3e50;
+            --kolor-tekst-jasny: #ecf0f1;
+            --kolor-granica: #bdc3c7;
+            --rozmiar-przejscia: 0.3s ease-in-out;
+            --rozmiar-srodka: 1200px;
+        }
+        body {font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;color:var(--kolor-tekst);line-height:1.6;background-color:#fff;}
+        .pasek-gorny{position:sticky;top:0;background:linear-gradient(135deg,var(--kolor-glowny) 0%,#1e3a5f 100%);color:white;padding:1rem 0;box-shadow:0 2px 8px rgba(0,0,0,0.1);z-index:100;}
+        .nav-kontener{max-width:var(--rozmiar-srodka);margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:0 2rem;}
+        .logo-marka{font-size:1.8rem;font-weight:bold;letter-spacing:0.5px;display:flex;align-items:center;gap:0.5rem;}
+        .logo-ikona{font-size:2rem;}
+        .menu-nav{display:flex;list-style:none;gap:2rem;}
+        .menu-link{color:white;text-decoration:none;transition:var(--rozmiar-przejscia);border-bottom:2px solid transparent;padding-bottom:0.3rem;}
+        .menu-link:hover{border-bottom-color:var(--kolor-akcent);color:var(--kolor-akcent);}
+        .sekcja-hero{background:linear-gradient(135deg,var(--kolor-glowny) 0%,#1e3a5f 100%);color:white;padding:6rem 2rem;text-align:center;}
+        .zawartosc-hero{max-width:var(--rozmiar-srodka);margin:0 auto;}
+        .tytul-hero{font-size:3rem;margin-bottom:1rem;font-weight:700;text-shadow:0 2px 4px rgba(0,0,0,0.2);}
+        .podtytul-hero{font-size:1.3rem;margin-bottom:2rem;opacity:0.95;}
+        .przycisk-glow{display:inline-block;background-color:var(--kolor-akcent);color:white;padding:1rem 2.5rem;text-decoration:none;border-radius:5px;font-weight:600;transition:var(--rozmiar-przejscia);cursor:pointer;border:none;font-size:1rem;}
+        .przycisk-glow:hover{background-color:#c0392b;transform:translateY(-2px);box-shadow:0 5px 15px rgba(231,76,60,0.4);}
+        .sekcja{padding:4rem 2rem;max-width:var(--rozmiar-srodka);margin:0 auto;}
+        .tytul-sekcji{font-size:2.2rem;margin-bottom:0.5rem;color:var(--kolor-glowny);text-align:center;}
+        .linia-dekoracyjna{width:100px;height:4px;background:linear-gradient(90deg,var(--kolor-akcent),var(--kolor-glowny));margin:0 auto 2rem;}
+        .opis-sekcji{text-align:center;color:#555;margin-bottom:3rem;font-size:1.05rem;}
+        .siatka-3k{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;}
+        .kartka-uslugi{background:white;border:1px solid var(--kolor-granica);border-radius:8px;padding:2rem;text-align:center;transition:var(--rozmiar-przejscia);box-shadow:0 2px 5px rgba(0,0,0,0.08);}
+        .kartka-uslugi:hover{transform:translateY(-5px);box-shadow:0 8px 20px rgba(44,90,160,0.15);border-color:var(--kolor-glowny);}
+        .ikona-uslugi{font-size:3rem;margin-bottom:1rem;}
+        .nazwa-uslugi{font-size:1.3rem;margin-bottom:0.5rem;color:var(--kolor-glowny);font-weight:600;}
+        .opis-uslugi{color:#666;font-size:0.95rem;line-height:1.5;}
+        .sekcja-o-nas{background-color:var(--kolor-tlo-jasne);}
+        .zawartosc-o-nas{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;}
+        .tekst-o-nas h3{color:var(--kolor-glowny);margin-bottom:1rem;font-size:1.5rem;}
+        .tekst-o-nas p{margin-bottom:1rem;color:#555;line-height:1.8;}
+        .lista-atuty{list-style:none;margin:1.5rem 0;}
+        .atrybut-pozycja{display:flex;gap:1rem;margin-bottom:1rem;align-items:flex-start;}
+        .atrybut-ikona{color:var(--kolor-akcent);font-weight:bold;font-size:1.3rem;min-width:30px;}
+        .atrybut-tekst{color:#555;}
+        .obraz-sekcji{background:linear-gradient(135deg,var(--kolor-glowny) 0%,#1e3a5f 100%);height:300px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:5rem;color:white;}
+        .sekcja-historia{background:linear-gradient(135deg,#ecf0f1 0%,#bdc3c7 100%);}
+        .oś-czasu{position:relative;padding:2rem 0;}
+        .punkt-czasu{display:grid;grid-template-columns:1fr auto 1fr;gap:2rem;margin-bottom:2rem;align-items:center;}
+        .punkt-czasu:nth-child(even) .zawartosc-punktu{grid-column:3;}
+        .punkt-czasu:nth-child(even) .lewa-strona{grid-column:1;text-align:right;}
+        .zawartosc-punktu{background:white;padding:1.5rem;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.1);}
+        .rok-znacznik{background:var(--kolor-akcent);color:white;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:0.9rem;}
+        .zawartosc-punktu h4{color:var(--kolor-glowny);margin-bottom:0.5rem;}
+        .sekcja-kontakt{background-color:var(--kolor-tlo-jasne);}
+        .zawartosc-kontaktu{display:grid;grid-template-columns:1fr 1fr;gap:3rem;}
+        .dane-kontaktowe{background:white;padding:2rem;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.08);}
+        .pozycja-kontaktu{display:flex;gap:1.5rem;margin-bottom:1.5rem;align-items:flex-start;}
+        .ikona-kontaktu{font-size:1.5rem;color:var(--kolor-akcent);min-width:30px;margin-top:0.3rem;}
+        .info-kontaktu h4{color:var(--kolor-glowny);margin-bottom:0.3rem;}
+        .info-kontaktu p{color:#666;font-size:0.95rem;}
+        .formularz-kontaktowy{background:white;padding:2rem;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.08);}
+        .formularz-kontaktowy h3{color:var(--kolor-glowny);margin-bottom:1.5rem;}
+        .grupa-pola{margin-bottom:1.5rem;}
+        .etykieta-pola{display:block;margin-bottom:0.5rem;color:var(--kolor-tekst);font-weight:500;}
+        .pole-wejscia,.pole-tekstu{width:100%;padding:0.75rem;border:1px solid var(--kolor-granica);border-radius:4px;font-family:inherit;font-size:1rem;transition:var(--rozmiar-przejscia);}
+        .pole-wejscia:focus,.pole-tekstu:focus{outline:none;border-color:var(--kolor-glowny);box-shadow:0 0 0 3px rgba(44,90,160,0.1);}
+        .pole-tekstu{resize:vertical;min-height:120px;}
+        .przycisk-wyslij{background:linear-gradient(135deg,var(--kolor-glowny) 0%,#1e3a5f 100%);color:white;padding:0.75rem 2rem;border:none;border-radius:4px;font-size:1rem;font-weight:600;cursor:pointer;transition:var(--rozmiar-przejscia);width:100%;}
+        .przycisk-wyslij:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(44,90,160,0.3);}
+        .stopka{background:linear-gradient(135deg,var(--kolor-glowny) 0%,#1e3a5f 100%);color:white;padding:2rem;text-align:center;}
+        .linki-prawne{margin-bottom:1rem;}
+        .przycisk-modal{background:none;border:none;color:white;text-decoration:underline;cursor:pointer;transition:var(--rozmiar-przejscia);font-size:inherit;padding:0;margin:0 1rem;}
+        .przycisk-modal:hover{color:var(--kolor-akcent);}
+        .okno-modalne{display:none;position:fixed;z-index:200;left:0;top:0;width:100%;height:100%;background-color:rgba(0,0,0,0.5);animation:pokazOkno 0.3s ease-out;}
+        .okno-modalne.aktywne{display:flex;align-items:center;justify-content:center;}
+        @keyframes pokazOkno{from{opacity:0;}to{opacity:1;}}
+        .zawartosc-modalna{background-color:white;padding:2rem;border-radius:8px;max-width:700px;max-height:80vh;overflow-y:auto;animation:slizgOkno 0.3s ease-out;position:relative;}
+        @keyframes slizgOkno{from{transform:translateY(-50px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+        .zamkniecie-okna{position:absolute;right:1.5rem;top:1rem;font-size:1.8rem;cursor:pointer;background:none;border:none;color:#999;transition:var(--rozmiar-przejscia);}
+        .zamkniecie-okna:hover{color:var(--kolor-akcent);}
+        .tytul-modality{color:var(--kolor-glowny);margin-bottom:1.5rem;margin-right:2rem;font-size:1.8rem;}
+        .zawartosc-modalna h3{color:var(--kolor-glowny);margin:1.5rem 0 0.5rem 0;font-size:1.1rem;}
+        .zawartosc-modalna p{color:#555;line-height:1.7;margin-bottom:1rem;}
+        .zawartosc-modalna ul{margin-left:1.5rem;margin-bottom:1rem;}
+        .zawartosc-modalna li{color:#555;margin-bottom:0.5rem;line-height:1.6;}
+        @media (max-width:768px){
+            .tytul-hero{font-size:2rem;}
+            .podtytul-hero{font-size:1rem;}
+            .menu-nav{gap:1rem;font-size:0.9rem;}
+            .zawartosc-o-nas,.zawartosc-kontaktu{grid-template-columns:1fr;}
+            .punkt-czasu{grid-template-columns:1fr;}
+            .punkt-czasu:nth-child(even) .zawartosc-punktu{grid-column:1;}
+            .punkt-czasu:nth-child(even) .lewa-strona{grid-column:1;text-align:left;}
+            .siatka-3k{grid-template-columns:1fr;}
+            .sekcja{padding:2rem 1rem;}
+            .nav-kontener{padding:0 1rem;}
+            .tytul-sekcji{font-size:1.7rem;}
+        }
+        @media (max-width:480px){
+            .logo-marka{font-size:1.2rem;}
+            .menu-nav{gap:0.5rem;font-size:0.8rem;}
+            .tytul-hero{font-size:1.5rem;}
+            .podtytul-hero{font-size:0.9rem;}
+            .tytul-sekcji{font-size:1.4rem;}
+            .przycisk-glow{padding:0.8rem 1.5rem;font-size:0.9rem;}
+        }
+        .element-pojawienie{opacity:0;transform:translateY(20px);transition:var(--rozmiar-przejscia);}
+        .element-pojawienie.widoczny{opacity:1;transform:translateY(0);}
+    </style>
+</head>
+<body>
+    <!-- PASEK NAWIGACJI -->
+    <nav class="pasek-gorny">
+        <div class="nav-kontener">
+            <div class="logo-marka">
+                <span class="logo-ikona">🐾</span>
+                PetExpress
+            </div>
+            <ul class="menu-nav">
+                <li><a href="#hero" class="menu-link">Start</a></li>
+                <li><a href="#o-nas" class="menu-link">O nas</a></li>
+                <li><a href="#uslugi" class="menu-link">Usługi</a></li>
+                <li><a href="#historia" class="menu-link">Historia</a></li>
+                <li><a href="#kontakt" class="menu-link">Kontakt</a></li>
+            </ul>
+        </div>
+    </nav>
+    <!-- SEKCJA HERO -->
+    <section class="sekcja-hero" id="hero">
+        <div class="zawartosc-hero">
+            <h1 class="tytul-hero">Transport zwierząt domowych z pasją</h1>
+            <p class="podtytul-hero">Bezpieczny, niezawodny i serdeczny przewóz Twoich pupilów do celu</p>
+            <button class="przycisk-glow" onclick="document.getElementById('kontakt').scrollIntoView({behavior: 'smooth'})">Skontaktuj się z nami</button>
+        </div>
+    </section>
+    <!-- SEKCJA O NAS -->
+    <section class="sekcja sekcja-o-nas" id="o-nas">
+        <h2 class="tytul-sekcji">O PetExpress</h2>
+        <div class="linia-dekoracyjna"></div>
+        <div class="zawartosc-o-nas element-pojawienie">
+            <div class="tekst-o-nas">
+                <h3>Ponad 15 lat doświadczenia w transporcie</h3>
+                <p>PetExpress to wiodąca firma specjalizująca się w bezpiecznym i komfortowym przewozie zwierząt domowych. Od 2009 roku wspieramy tysiące właścicieli pupilów w transporcie do weterynarza, na urlopy, do nowych domów i wiele więcej.</p>
+                <p>Nasz zespół to pasjonaci zwierząt, którzy rozumieją, jak ważne są Twoje pupile. Każdy transport realizujemy z maksymalnym zaangażowaniem i troską.</p>
+                <ul class="lista-atuty">
+                    <li class="atrybut-pozycja">
+                        <span class="atrybut-ikona">✓</span>
+                        <span class="atrybut-tekst">Kierowcy przeszkoleni w obchodzeniu się ze zwierzętami</span>
+                    </li>
+                    <li class="atrybut-pozycja">
+                        <span class="atrybut-ikona">✓</span>
+                        <span class="atrybut-tekst">Pojazdy wyposażone w klimatyzację i wentylację</span>
+                    </li>
+                    <li class="atrybut-pozycja">
+                        <span class="atrybut-ikona">✓</span>
+                        <span class="atrybut-tekst">Ubezpieczenie pełne dla każdego transportu</span>
+                    </li>
+                    <li class="atrybut-pozycja">
+                        <span class="atrybut-ikona">✓</span>
+                        <span class="atrybut-tekst">Dostępność 24/7 na wypadek awarii lub pilnej sytuacji</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="obraz-sekcji">🚐</div>
+        </div>
+    </section>
+    <!-- SEKCJA USŁUG -->
+    <section class="sekcja" id="uslugi">
+        <h2 class="tytul-sekcji">Nasze usługi transportu</h2>
+        <div class="linia-dekoracyjna"></div>
+        <p class="opis-sekcji">Oferujemy specjalistyczne usługi transportu dla każdego rodzaju zwierzęcia domowego</p>
+        <div class="siatka-3k">
+            <div class="kartka-uslugi element-pojawienie">
+                <div class="ikona-uslugi">🐕</div>
+                <h3 class="nazwa-uslugi">Transport psów</h3>
+                <p class="opis-uslugi">Bezpieczny przewóz psów każdej rasy i rozmiaru. Specjalnie przystosowane boksy zapewniają komfort i bezpieczeństwo. Możliwość przewozu psów do 80 kg.</p>
+            </div>
+            <div class="kartka-uslugi element-pojawienie">
+                <div class="ikona-uslugi">🐱</div>
+                <h3 class="nazwa-uslugi">Transport kotów</h3>
+                <p class="opis-uslugi">Spokojny transport dla Twoich kotów w specjalnych transporterach. Zapewniamy cichą jazdę i ochronę przed stresem dla wrażliwych pupilów.</p>
+            </div>
+            <div class="kartka-uslugi element-pojawienie">
+                <div class="ikona-uslugi">🦜</div>
+                <h3 class="nazwa-uslugi">Transport ptaków</h3>
+                <p class="opis-uslugi">Profesjonalny transport papug, kanaryków i innych ptaków. Zadbane warunki temperaturowe i wilgotności zapewniają bezpieczeństwo.</p>
+            </div>
+            <div class="kartka-uslugi element-pojawienie">
+                <div class="ikona-uslugi">🐹</div>
+                <h3 class="nazwa-uslugi">Transport gryzoni</h3>
+                <p class="opis-uslugi">Bezpieczny transport króli, świnek morskich, szynszyli i innych gryzoni. Specjalne boksy z podłogą izolacyjną zapobiegają ucieczce.</p>
+            </div>
+            <div class="kartka-uslugi element-pojawienie">
+                <div class="ikona-uslugi">🐴</div>
+                <h3 class="nazwa-uslugi">Transport koni</h3>
+                <p class="opis-uslugi">Profesjonalny transport koni i poni. Pojazd przystosowany do transportu dużych zwierząt z oprzętem zapewniającym stabilność.</p>
+            </div>
+            <div class="kartka-uslugi element-pojawienie">
+                <div class="ikona-uslugi">🚨</div>
+                <h3 class="nazwa-uslugi">Transport awaryjny</h3>
+                <p class="opis-uslugi">Pilny transport do weterynarza dostępny 24/7. Reagujemy w ciągu 15 minut w sytuacjach zagrażających życiu pupila.</p>
+            </div>
+        </div>
+        <h3 style="color: var(--kolor-glowny); margin-top: 3rem; margin-bottom: 1.5rem; text-align: center;">Dodatkowe usługi</h3>
+        <div class="siatka-3k">
+            <div class="kartka-uslugi element-pojawienie" style="border-left: 4px solid var(--kolor-akcent);">
+                <div class="ikona-uslugi">📋</div>
+                <h3 class="nazwa-uslugi">Dokumentacja</h3>
+                <p class="opis-uslugi">Przygotowanie i weryfikacja dokumentów wymaganych do transportu. Pomoc w wypełnieniu pism dla celników i urzędów.</p>
+            </div>
+            <div class="kartka-uslugi element-pojawienie" style="border-left: 4px solid var(--kolor-akcent);">
+                <div class="ikona-uslugi">📱</div>
+                <h3 class="nazwa-uslugi">Śledzenie online</h3>
+                <p class="opis-uslugi">Śledź pozycję pojazdu w czasie rzeczywistym. Otrzymuj powiadomienia o każdym etapie transportu pupila.</p>
+            </div>
+            <div class="kartka-uslugi element-pojawienie" style="border-left: 4px solid var(--kolor-akcent);">
+                <div class="ikona-uslugi">🏥</div>
+                <h3 class="nazwa-uslugi">Transport medyczny</h3>
+                <p class="opis-uslugi">Przewóz zwierząt w stanie krytycznym z zadbaniem o warunki medyczne. Możliwość współpracy z lekarzem weterynarii.</p>
+            </div>
+            <div class="kartka-uslugi element-pojawienie" style="border-left: 4px solid var(--kolor-akcent);">
+                <div class="ikona-uslugi">🌍</div>
+                <h3 class="nazwa-uslugi">Transport międzynarodowy</h3>
+                <p class="opis-uslugi">Transport do krajów UE i poza nią z pełną obsługą formalności celnych i weterynaryjnych.</p>
+            </div>
+            <div class="kartka-uslugi element-pojawienie" style="border-left: 4px solid var(--kolor-akcent);">
+                <div class="ikona-uslugi">🎁</div>
+                <h3 class="nazwa-uslugi">Transport prezentów</h3>
+                <p class="opis-uslugi">Niezwykła forma prezentu - bezpieczny transport szczeniaka lub kociaka do bliskiego Ci człowieka.</p>
+            </div>
+            <div class="kartka-uslugi element-pojawienie" style="border-left: 4px solid var(--kolor-akcent);">
+                <div class="ikona-uslugi">👥</div>
+                <h3 class="nazwa-uslugi">Transport grupowy</h3>
+                <p class="opis-uslugi">Transport wielku zwierząt w jednym kursie. Idealne rozwiązanie dla schronisk i ośrodków rezerwacji.</p>
+            </div>
+        </div>
+    </section>
+    <!-- SEKCJA HISTORII -->
+    <section class="sekcja sekcja-historia" id="historia">
+        <h2 class="tytul-sekcji">Historia PetExpress</h2>
+        <div class="linia-dekoracyjna"></div>
+        <div class="oś-czasu">
+            <div class="punkt-czasu element-pojawienie">
+                <div class="lewa-strona">
+                    <div class="zawartosc-punktu">
+                        <h4>Początek przygody</h4>
+                        <p>Pierwszy kurs transportu zwierzęcia. Mały van i wielkie marzenia o profesjonalnej usłudze.</p>
+                    </div>
+                </div>
+                <div style="text-align: center;">
+                    <div class="rok-znacznik">2009</div>
+                </div>
+                <div></div>
+            </div>
+            <div class="punkt-czasu element-pojawienie">
+                <div></div>
+                <div style="text-align: center;">
+                    <div class="rok-znacznik">2012</div>
+                </div>
+                <div class="zawartosc-punktu">
+                    <h4>Pierwsze rozszerzenie</h4>
+                    <p>Druga flota pojazdów i zatrudnienie pierwszych kierowców z certyfikacją.</p>
+                </div>
+            </div>
+            <div class="punkt-czasu element-pojawienie">
+                <div class="lewa-strona">
+                    <div class="zawartosc-punktu">
+                        <h4>Usługa 24/7</h4>
+                        <p>Uruchomienie całodobowej linii alarmowej dla sytuacji awaryjnych i pilnych transportów medycznych.</p>
+                    </div>
+                </div>
+                <div style="text-align: center;">
+                    <div class="rok-znacznik">2015</div>
+                </div>
+                <div></div>
+            </div>
+            <div class="punkt-czasu element-pojawienie">
+                <div></div>
+                <div style="text-align: center;">
+                    <div class="rok-znacznik">2018</div>
+                </div>
+                <div class="zawartosc-punktu">
+                    <h4>Aplikacja mobilna</h4>
+                    <p>Wprowadzenie aplikacji pozwalającej śledzić transport w czasie rzeczywistym.</p>
+                </div>
+            </div>
+            <div class="punkt-czasu element-pojawienie">
+                <div class="lewa-strona">
+                    <div class="zawartosc-punktu">
+                        <h4>Transport międzynarodowy</h4>
+                        <p>Otwarcie serwisu transportu między krajami UE i poza nią. Ponad 50 kierowców w zespole.</p>
+                    </div>
+                </div>
+                <div style="text-align: center;">
+                    <div class="rok-znacznik">2021</div>
+                </div>
+                <div></div>
+            </div>
+            <div class="punkt-czasu element-pojawienie">
+                <div></div>
+                <div style="text-align: center;">
+                    <div class="rok-znacznik">2024</div>
+                </div>
+                <div class="zawartosc-punktu">
+                    <h4>Nowoczesna flota</h4>
+                    <p>Całkowita modernizacja floty samochodów z najnowszymi standardami bezpieczeństwa i komfortu.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- SEKCJA KONTAKTU -->
+    <section class="sekcja sekcja-kontakt" id="kontakt">
+        <h2 class="tytul-sekcji">Skontaktuj się z nami</h2>
+        <div class="linia-dekoracyjna"></div>
+        <div class="zawartosc-kontaktu">
+            <div class="dane-kontaktowe element-pojawienie">
+                <h3>Dane kontaktowe PetExpress</h3>
+                <div class="pozycja-kontaktu">
+                    <div class="ikona-kontaktu">☎️</div>
+                    <div class="info-kontaktu">
+                        <h4>Telefon</h4>
+                        <p>+48 722 345 678</p>
+                        <p style="font-size: 0.85rem; color: #999;">Dostępne 24/7</p>
+                    </div>
+                </div>
+                <div class="pozycja-kontaktu">
+                    <div class="ikona-kontaktu">📧</div>
+                    <div class="info-kontaktu">
+                        <h4>Email</h4>
+                        <p>info@petexpress.pl</p>
+                        <p style="font-size: 0.85rem; color: #999;">Odpowiadamy w ciągu 2 godzin</p>
+                    </div>
+                </div>
+                <div class="pozycja-kontaktu">
+                    <div class="ikona-kontaktu">📍</div>
+                    <div class="info-kontaktu">
+                        <h4>Adres</h4>
+                        <p>ul. Zwierzyniec 42/7</p>
+                        <p>02-765 Warszawa</p>
+                    </div>
+                </div>
+                <div class="pozycja-kontaktu">
+                    <div class="ikona-kontaktu">🕐</div>
+                    <div class="info-kontaktu">
+                        <h4>Godziny pracy</h4>
+                        <p>Poniedziałek - Piątek: 8:00 - 20:00</p>
+                        <p>Sobota - Niedziela: 10:00 - 18:00</p>
+                    </div>
+                </div>
+            </div>
+            <div class="formularz-kontaktowy element-pojawienie">
+                <h3>Wyślij wiadomość</h3>
+                <form id="formularz-kontaktu" onsubmit="obsluż_formularz(event)">
+                    <div class="grupa-pola">
+                        <label class="etykieta-pola">Twoje imię *</label>
+                        <input type="text" class="pole-wejscia" name="imie" required>
+                    </div>
+                    <div class="grupa-pola">
+                        <label class="etykieta-pola">Email *</label>
+                        <input type="email" class="pole-wejscia" name="email" required>
+                    </div>
+                    <div class="grupa-pola">
+                        <label class="etykieta-pola">Telefon</label>
+                        <input type="tel" class="pole-wejscia" name="telefon">
+                    </div>
+                    <div class="grupa-pola">
+                        <label class="etykieta-pola">Rodzaj zwierzęcia *</label>
+                        <select class="pole-wejscia" name="zwierze" required style="cursor: pointer;">
+                            <option value="">-- Wybierz --</option>
+                            <option value="pies">Pies</option>
+                            <option value="kot">Kot</option>
+                            <option value="ptak">Ptak</option>
+                            <option value="gryzon">Gryzoń</option>
+                            <option value="kon">Koń</option>
+                            <option value="inne">Inne</option>
+                        </select>
+                    </div>
+                    <div class="grupa-pola">
+                        <label class="etykieta-pola">Wiadomość *</label>
+                        <textarea class="pole-tekstu" name="wiadomosc" required></textarea>
+                    </div>
+                    <button type="submit" class="przycisk-wyslij">Wyślij wiadomość</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    <!-- STOPKA -->
+    <footer class="stopka">
+        <p style="margin-bottom: 1.5rem;">© 2024 PetExpress. Wszystkie prawa zastrzeżone.</p>
+        <div class="linki-prawne">
+            <button class="przycisk-modal" onclick="otworz_modal('warunki')">Warunki użytkownika</button>
+            <button class="przycisk-modal" onclick="otworz_modal('polityka')">Polityka prywatności</button>
+        </div>
+        <p style="font-size: 0.9rem; opacity: 0.9;">Zapewniamy bezpieczny i niezawodny transport Twoich pupilów 24/7</p>
+    </footer>
+    <!-- OKNO MODALNE: WARUNKI UŻYTKOWNIKA -->
+    <div id="modal-warunki" class="okno-modalne">
+        <div class="zawartosc-modalna">
+            <button class="zamkniecie-okna" onclick="zamknij_modal('warunki')">✕</button>
+            <h2 class="tytul-modality">Warunki użytkownika</h2>
+            <!-- ... wszystkie szczegóły (10 sekcji warunków użytkownika) wklejone jak powyżej ... -->
+            <h3>1. Zaakceptowanie warunków</h3>
+            <p>Korzystając z usług PetExpress, zgadzasz się z niniejszymi warunkami użytkownika. Jeśli nie zgadzasz się z którymkolwiek warunkiem, nie używaj naszych usług.</p>
+            <h3>2. Opis usług</h3>
+            <p>PetExpress świadczy usługi transportu zwierząt domowych. Nasze usługi obejmują przewóz zwierząt do wskazanych miejsc docelowych z profesjonalnym obsługiwaniem i opieką.</p>
+            <h3>3. Rezerwacje i zamówienia</h3>
+            <p>Rezerwacje można dokonywać poprzez formularz na stronie, telefonicznie lub poprzez aplikację mobilną. Potwierdzenie rezerwacji zostanie wysłane na podany adres email w ciągu 2 godzin.</p>
+            <h3>4. Odpowiedzialność użytkownika</h3>
+            <p>Użytkownik ponosi odpowiedzialność za:<ul>
+                <li>Podanie dokładnych danych zwierzęcia (wiek, rozmiar, temperament, problemy zdrowotne)</li>
+                <li>Upewnienie się, że zwierzę ma wymagane szczepienia i dokumenty</li>
+                <li>Przygotowanie zwierzęcia do transportu zgodnie z instrukcjami</li>
+                <li>Zapewnienie bezpiecznego dostępu do pojazdu</li>
+            </ul></p>
+            <h3>5. Odpowiedzialność PetExpress</h3>
+            <p>PetExpress zobowiązuje się do:<ul>
+                <li>Przewozu zwierzęcia w bezpiecznych warunkach</li>
+                <li>Zatrudniania wykwalifikowanych kierowców</li>
+                <li>Utrzymywania floty pojazdów w doskonałym stanie technicznym</li>
+                <li>Ubezpieczenia każdego transportu</li>
+            </ul></p>
+            <h3>6. Ceny i opłaty</h3>
+            <p>Ceny usług podane są w ofercie. Mogą ulegać zmianie bez uprzedzenia. Faktyczna cena będzie potwierdzona w mailu potwierdzającym rezerwację.</p>
+            <h3>7. Anulacja rezerwacji</h3>
+            <p>Anulacja rezerwacji może odbywać się do 24 godzin przed zaplanowanym transportem. Anulacja w krótszym terminie wiąże się z opłatą w wysokości 50% ceny usługi.</p>
+            <h3>8. Warunki zdrowotne</h3>
+            <p>Zwierzę musi być w dobrym stanie zdrowia. W przypadku zauważenia objawów choroby, PetExpress może odmówić transportu lub przerwać usługę. W takiej sytuacji zaproponujemy wizytę u weterynarza.</p>
+            <h3>9. Pojazdy i wyposażenie</h3>
+            <p>Wszystkie pojazdy wyposażone są w klimatyzację, wentylację oraz specjalne boksy dla zwierząt. Pojazdy regularnie czyszczone i dezynfekowane.</p>
+            <h3>10. Zmiany warunków</h3>
+            <p>PetExpress zastrzega sobie prawo do zmian niniejszych warunków. O ważnych zmianach poinformujemy za pośrednictwem strony internetowej.</p>
+        </div>
+    </div>
+    <!-- OKNO MODALNE: POLITYKA PRYWATNOŚCI -->
+    <div id="modal-polityka" class="okno-modalne">
+        <div class="zawartosc-modalna">
+            <button class="zamkniecie-okna" onclick="zamknij_modal('polityka')">✕</button>
+            <h2 class="tytul-modality">Polityka prywatności</h2>
+            <h3>1. Wstęp</h3>
+            <p>PetExpress szanuje Twoją prywatność. Niniejsza polityka wyjaśnia, jak zbieramy, używamy i chronimy Twoje dane osobowe.</p>
+            <h3>2. Dane zbierane</h3>
+            <p>Zbieramy następujące dane:<ul>
+                <li>Imię, nazwisko i numer telefonu</li>
+                <li>Adres email</li>
+                <li>Adres domu i odboru/dostarczenia</li>
+                <li>Informacje o zwierzęciu (rodzaj, wiek, imię, temperament)</li>
+                <li>Historia poprzednich transportów</li>
+                <li>Dane płatności (numer karty nie jest przechowywany)</li>
+            </ul></p>
+            <h3>3. Cel zbierania danych</h3>
+            <p>Dane zbieramy w celu:<ul>
+                <li>Realizacji usługi transportu</li>
+                <li>Komunikacji na temat rezerwacji</li>
+                <li>Wysyłania potwierdzenia i rachunków</li>
+                <li>Poprawy jakości usług</li>
+                <li>Spełnienia wymogów prawnych</li>
+            </ul></p>
+            <h3>4. Bezpieczeństwo danych</h3>
+            <p>Wszystkie dane przechowywane są na bezpiecznych serwerach z szyfrowaniem SSL. Dostęp do danych ma tylko autoryzowany personel PetExpress.</p>
+            <h3>5. Cookies</h3>
+            <p>Strona internetowa PetExpress używa cookies do poprawy doświadczenia użytkownika. Możesz wyłączyć cookies w ustawieniach przeglądarki.</p>
+            <h3>6. Udostępnianie danych</h3>
+            <p>Twoje dane nie będą udostępniane stronom trzecim bez Twojej zgody, z wyjątkiem:<ul>
+                <li>Instytucji wymaganych przez prawo (sądy, organy ścigania)</li>
+                <li>Partnerów płatności do przetworzenia transakcji</li>
+                <li>Dostawców usług wspierających naszą działalność</li>
+            </ul></p>
+            <h3>7. Prawa użytkownika</h3>
+            <p>Masz prawo do:<ul>
+                <li>Dostępu do swoich danych osobowych</li>
+                <li>Poprawy lub usunięcia danych</li>
+                <li>Cofnięcia zgody na przetwarzanie</li>
+                <li>Wniesienia skargi do organu nadzorczego</li>
+            </ul></p>
+            <h3>8. Rezygnacja z komunikacji</h3>
+            <p>Możesz zrezygnować z otrzymywania maili informacyjnych i promocyjnych, klikając link rezygnacji w każdej wiadomości e-mail.</p>
+            <h3>9. Linki zewnętrzne</h3>
+            <p>Nasza strona może zawierać linki do innych witryn. Nie ponosimy odpowiedzialności za politykę prywatności tych witryn.</p>
+            <h3>10. Kontakt</h3>
+            <p>Jeśli masz pytania dotyczące polityki prywatności, skontaktuj się z nami pod adresem info@petexpress.pl lub telefonem +48 722 345 678.</p>
+        </div>
+    </div>
+    <script>
+        // OBSŁUGA OKIEN MODALNYCH
+        function otworz_modal(rodzaj) {
+            const modal = document.getElementById(`modal-${rodzaj}`);
+            if (modal) {
+                modal.classList.add('aktywne');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        function zamknij_modal(rodzaj) {
+            const modal = document.getElementById(`modal-${rodzaj}`);
+            if (modal) {
+                modal.classList.remove('aktywne');
+                document.body.style.overflow = 'auto';
+            }
+        }
+        // Zamknięcie okna po kliknięciu poza zawartością
+        window.addEventListener('click', function(event) {
+            const modaleWarunki = document.getElementById('modal-warunki');
+            const modalePolityka = document.getElementById('modal-polityka');
+            if (event.target === modaleWarunki) zamknij_modal('warunki');
+            if (event.target === modalePolityka) zamknij_modal('polityka');
+        });
+        // Zamknięcie okna przy naciśnięciu ESC
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                zamknij_modal('warunki');
+                zamknij_modal('polityka');
+            }
+        });
+        // OBSŁUGA FORMULARZA
+        function obsluż_formularz(event) {
+            event.preventDefault();
+            const formularz = document.getElementById('formularz-kontaktu');
+            const dane = new FormData(formularz);
+            // Walidacja
+            if (!dane.get('imie') || !dane.get('email') || !dane.get('zwierze') || !dane.get('wiadomosc')) {
+                alert('Proszę wypełnić wszystkie pola wymagane (zaznaczone *)');
+                return;
+            }
+            // Symulacja wysłania
+            alert('Dziękuję! Wiadomość została przyjęta.\nSkontaktujemy się z Tobą w ciągu 2 godzin.');
+            formularz.reset();
+        }
+        // ANIMACJA PRZY SCROLLOWANIU
+        const obserwator = new IntersectionObserver((wpisy) => {
+            wpisy.forEach(wpis => {
+                if (wpis.isIntersecting) {
+                    wpis.target.classList.add('widoczny');
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.element-pojawienie').forEach(element => {
+            obserwator.observe(element);
+        });
+        // PŁYNNA NAWIGACJA
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+</body>
+</html>
